@@ -1,0 +1,228 @@
+:root {
+  --ink: #0b1b26;
+  --soft: #4a606f;
+  --faint: #7b8f9c;
+  --line: #d9e3e9;
+  --ice: #eef4f7;
+  --paper: #ffffff;
+  --go: #ff5a1f;
+  --go-deep: #c23a06;
+  --go-pale: #ffe9df;
+  --stop: #b3261e;
+  --show: 'Funnel Display Variable', 'Funnel Sans Variable', system-ui, sans-serif;
+  --text: 'Funnel Sans Variable', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font: 400 16px/1.4 var(--text);
+  font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body,
+#app {
+  height: 100%;
+}
+[data-app='eat'] body,
+[data-app='order'] body {
+  background: var(--ice);
+}
+/* The same words for a room without light. */
+[data-app='rider'] {
+  --ink: #ffffff;
+  --soft: #a9bcc8;
+  --faint: #54707f;
+  --line: #203845;
+  --ice: #1d3644;
+  --paper: #0f212c;
+  --go-pale: #1d3644;
+  --go-deep: #ff9468;
+  --stop: #ffb59b;
+}
+[data-app='rider'] .go {
+  color: #0b1b26;
+}
+[data-app='rider'] .plain:hover {
+  background: #294756;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+ol,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ol,
+ul {
+  list-style: none;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--show);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+img,
+svg,
+canvas {
+  display: block;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled {
+  cursor: default;
+}
+/* The browser's own cross is blue. */
+[type='search']::-webkit-search-cancel-button {
+  width: 44px;
+  height: 44px;
+  margin-right: -6px;
+  appearance: none;
+  background:
+    linear-gradient(45deg, #0000 47%, var(--soft) 47% 53%, #0000 53%) center / 13px 13px no-repeat,
+    linear-gradient(-45deg, #0000 47%, var(--soft) 47% 53%, #0000 53%) center / 13px 13px no-repeat;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+[data-app='ride'] :focus-visible,
+[data-app='rider'] :focus-visible {
+  outline-color: #fff;
+}
+
+.num {
+  font-family: var(--show);
+  font-variant-numeric: tabular-nums;
+}
+.hide {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c3d0d8 transparent;
+}
+
+/* A box to write in, below the words that say what for. */
+.field {
+  display: block;
+  color: var(--soft);
+  font-size: 15px;
+}
+.field > input,
+.field > textarea {
+  display: block;
+  width: 100%;
+  height: 46px;
+  margin-top: 4px;
+  padding: 0 13px;
+  border: 1.5px solid var(--faint);
+  border-radius: 11px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16.5px;
+}
+.field > textarea {
+  height: auto;
+  padding: 9px 13px;
+  resize: none;
+}
+
+/* The one colour that asks for something. */
+.go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 20px;
+  border-radius: 12px;
+  background: var(--go);
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 17px;
+  transition:
+    background 0.15s,
+    transform 0.08s;
+}
+.go:hover {
+  background: #ff6c36;
+}
+.go:active {
+  transform: scale(0.985);
+}
+.go:disabled {
+  background: var(--line);
+  color: var(--soft);
+}
+.plain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: var(--ice);
+  font-weight: 600;
+  transition: background 0.15s;
+}
+.plain:hover {
+  background: #e1ebf0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "/restaurant",
+  "name": "Luqma Restaurant",
+  "short_name": "Luqma",
+  "description": "The orders of your restaurant, from the first ring to the packed bag.",
+  "start_url": "/restaurant",
+  "scope": "/restaurant",
+  "display": "standalone",
+  "theme_color": "#e6eef2",
+  "background_color": "#e6eef2",
+  "icons": [
+    { "src": "/icons/kitchen-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/kitchen-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

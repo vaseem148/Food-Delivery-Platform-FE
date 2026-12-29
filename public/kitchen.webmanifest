@@ -1,0 +1,25 @@
+{
+  "id": "/kitchen",
+  "name": "Luqma Kitchen",
+  "short_name": "Kitchen",
+  "description": "What to cook, for whom, and when the rider comes.",
+  "start_url": "/kitchen",
+  "scope": "/kitchen",
+  "display": "standalone",
+  "theme_color": "#e6eef2",
+  "background_color": "#eff5f8",
+  "icons": [
+    {
+      "src": "/icons/kitchen-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/kitchen-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
