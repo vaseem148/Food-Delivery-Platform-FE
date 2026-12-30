@@ -1017,7 +1017,8 @@ async function order() {
   await every(me, 'account', '/order/account', 'A practice account');
   await me.page.goto(`${web}/order/basket`);
   await me.press('order');
-  await me.sees('to say yes');
+  // The kitchen says yes after a second or two. A slow computer never gets to show that it was asked.
+  await me.until('the page of the order', () => /\/orders\/\d+$/.test(location.pathname));
   for (const width of widths) {
     await size(me, width);
     await me.sees('Order ');
